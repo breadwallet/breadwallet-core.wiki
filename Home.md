@@ -1,6 +1,6 @@
 ### breadwallet-core getting started guide
 
-### new wallet creation:
+##### new wallet creation:
 
 1. If the native secure keystore is verified as being available, and it does not contain a master public key, then present the user with the option to create a new wallet. 
 
@@ -16,6 +16,6 @@
 
 The master pubkey should be available to the wallet app without user authentication, so that it can be used for background network syncing, and/or syncing immediately on app launch prior to the user being authenticated. It's desirable to use the keystore so that it will be removed in any situation where the keystore data goes missing, such as a backup/restore to a different device that fails to migrate keystore data.
 
-### existing wallet startup:
+#### existing wallet startup:
 
-### transaction creation and broadcast:
+#### transaction creation and broadcast:
