@@ -14,8 +14,26 @@
 
 6. Use BIP39DeriveKey() to derive a master private key from the recovery phrase, feed this to BIP32MasterPubKey() to get the master pubkey, and store the master pubkey in the secure keystore. 
 
-The master pubkey should be available to the wallet app without user authentication, so that it can be used for background network syncing, and/or syncing immediately on app launch prior to the user being authenticated. It's desirable to use the keystore so that it will be removed in any situation where the keystore data goes missing, such as a backup/restore to a different device that fails to migrate keystore data.
+7. Store the timestamp when the wallet was created in the secure keystore.
 
-#### existing wallet startup:
+The creation time and master pubkey should be available to the wallet app without user authentication, so that it can be used for background network syncing, and/or syncing immediately on app launch prior to the user being authenticated. It's desirable to use the keystore so that it will be removed in any situation where the keystore data goes missing, such as a backup/restore to a different device that fails to migrate keystore data.
 
-#### transaction creation and broadcast:
+##### existing wallet startup:
+
+1. Retrieve the master pubkey and wallet creation time from the native secure keystore.
+
+2. Create an array of BRTransaction structs from all transactions in the local data store.
+
+3. Create a BRWallet struct with BRWalletNew(), using the master pubkey, transaction array, and a callback that retrieves the master private key (wallet seed) from the secure keystore (only after successfully authenticating the user).
+
+4. Use BRWalletSetCallbacks() to setup callback functions to be notified of balance changes, and to add/update/remove transactions from the local data store.
+
+5. Create arrays of BRPeer and BRMerkleBlock structs from peers and blocks in the local data store.
+
+6. Create a BRPeerManager struct with BRPeerManagerNew() using the wallet struct, creation time, and an arrays of peers and merkleblocks.
+
+7. Use BRPeerManagerSetCallbacks() to setup callback functions to be notified of network syncing start/success/failure, of changes to transaction status (when a new block arrives), to store peers and blocks in the local data store, and a callback function for the peer manager to check the current status of the network connection.
+
+8. Call BRPeerManagerConnect() to initiate connection and syncing with the bitcoin network.
+
+##### transaction creation and broadcast:
