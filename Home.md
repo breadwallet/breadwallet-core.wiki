@@ -2,7 +2,7 @@
 
 ### new wallet creation:
 
-1. If the native secure keystore is verified as being available, and it does not contain a wallet recovery phrase, then present the user with the option to create a new wallet. 
+1. If the native secure keystore is verified as being available, and it does not contain a master public key, then present the user with the option to create a new wallet. 
 
 2. Using a native source of entropy suitable for cryptographic use, obtain 128bits of random data.
 
