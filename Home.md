@@ -40,7 +40,7 @@ The creation time and master pubkey should be available to the wallet app withou
 
 ##### Transaction creation and broadcast:
 
-1. Call BRWalletCreateTransaction() with a receive address and amount.
+1. Call BRWalletCreateTransaction() with a payment address and amount.
 
 2. Call BRWalletFeeForTx() to get the amount of the bitcoin network fee, and BRWalletAmountSentByTx() and BRWalletAmountReceivedByTx() for the final total.
 
