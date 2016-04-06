@@ -24,7 +24,7 @@ The creation time and master pubkey should be available to the wallet app withou
 
 2. Create an array of BRTransaction structs from all transactions in the local data store.
 
-3. Create a BRWallet struct with BRWalletNew(), using the master pubkey, transaction array, and a callback that retrieves the master private key (wallet seed) from the secure keystore (only after successfully authenticating the user).
+3. Create a BRWallet struct with BRWalletNew(), using the master pubkey and transaction array.
 
 4. Use BRWalletSetCallbacks() to setup callback functions to be notified of balance changes, and to add/update/remove transactions from the local data store.
 
@@ -42,9 +42,11 @@ The creation time and master pubkey should be available to the wallet app withou
 
 1. Call BRWalletCreateTransaction() with a payment address and amount.
 
-2. Call BRWalletFeeForTx() to get the amount of the bitcoin network fee, and BRWalletAmountSentByTx() and BRWalletAmountReceivedByTx() for the final total.
+2. Call BRWalletFeeForTx() to get the amount of the bitcoin network fee, and BRWalletAmountSentByTx() and BRWalletAmountReceivedByTx() for the final total, and present this information to the user along with anything else such as  the payment address that the user needs to decide to authorize the transaction or not.
 
-3. Call BRWalletSignTransaction() with an authorization prompt string containing all the information the user needs to decide to either confirm or cancel the transaction, such as recipient name, bitcoin address, and amount/fee/total.
+3. If the user chooses to authorize the transaction and successfully authenticates with passcode or fingerprint, retrieve the 12 word recovery phrase from the native secure keystore, and use BIP39DeriveKey() to derive a master private key (wallet seed) from the recovery phrase.
+
+4. Call BRWalletSignTransaction() with the transaction and master private key (seed) to sign the transaction.
 
 4. Call BRPeerManagerPublishTx() to broadcast the signed transaction to the bitcoin network.
 
