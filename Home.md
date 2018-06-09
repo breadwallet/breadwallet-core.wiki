@@ -42,7 +42,7 @@ The creation time and master pubkey should be available to the wallet app withou
 
 1. Call BRWalletCreateTransaction() with a payment address and amount.
 
-2. Call BRWalletFeeForTx() to get the amount of the bitcoin network fee, and BRWalletAmountSentByTx() _[[and BRWalletAmountReceivedByTx()]] (no longer exists - simple search in the modules)_ for the final total, and present this information to the user along with anything else such as  the payment address that the user needs to decide to authorize the transaction or not.
+2. Call BRWalletFeeForTx() to get the amount of the bitcoin network fee, and BRWalletAmountSentByTx()(no longer exists - simple search in the modules)_ for the final total, and present this information to the user along with anything else such as  the payment address that the user needs to decide to authorize the transaction or not.
 
 3. If the user chooses to authorize the transaction and successfully authenticates with passcode or fingerprint, retrieve the 12 word recovery phrase from the native secure keystore, and use BIP39DeriveKey() to derive a master private key (wallet seed) from the recovery phrase.
 
